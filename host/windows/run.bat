@@ -49,10 +49,10 @@ if "!PYEXE!"=="" (
     echo Python installed.
 )
 
-REM 4. Make sure pyserial + pynput are present.
-"!PYEXE!" -c "import serial, pynput" >nul 2>&1
+REM 4. Make sure pyserial is present.
+"!PYEXE!" -c "import serial" >nul 2>&1
 if !errorlevel! neq 0 (
-    echo Installing Python packages ^(pyserial, pynput^)...
+    echo Installing Python packages ^(pyserial^)...
     "!PYEXE!" -m pip install --quiet --upgrade pip
     "!PYEXE!" -m pip install --quiet -r requirements.txt
     if !errorlevel! neq 0 (
